@@ -1,0 +1,34 @@
+@model BookApp.Models.Book
+
+@{
+    ViewData["Title"] = "Изтрий по заглавие";
+    var notFound = ViewData["NotFound"] as bool? ?? false;
+}
+
+<h2>Remove by name</h2>
+
+@if (notFound && !string.IsNullOrWhiteSpace(Model.Title))
+{
+    <div class="alert alert-warning">Книга с заглавие „@Model.Title” не е намерена.</div>
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.Title) && !notFound)
+{
+    <p>Сигурни ли сте, че искате да изтриете книгата „<strong>@Model.Title</strong>”?</p>
+    <form asp-action="RemoveByName" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="name" value="@Model.Title" />
+        <button type="submit" class="btn btn-danger">Да, изтрий</button>
+        <a asp-action="Index" class="btn btn-secondary">Отказ</a>
+    </form>
+}
+else
+{
+    <p>Въведете заглавие на книгата за изтриване:</p>
+    <form asp-action="RemoveByName" method="post" class="d-inline-flex gap-2">
+        @Html.AntiForgeryToken()
+        <input type="text" name="name" value="@Model.Title" placeholder="Заглавие" class="form-control" style="max-width: 220px;" />
+        <button type="submit" class="btn btn-danger">Изтрий по име</button>
+    </form>
+    <p class="mt-2"><a asp-action="Index">Назад към списъка</a></p>
+}

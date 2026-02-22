@@ -1,0 +1,20 @@
+<ul class="navbar-nav">
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <li class="nav-item">
+        <span class="nav-link text-dark">Hello @User.Identity?.Name!</span>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-dark" href="#">Logout</a>
+    </li>
+}
+else
+{
+    <li class="nav-item">
+        <a class="nav-link text-dark" href="#">Register</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-dark" href="#">Login</a>
+    </li>
+}
+</ul>

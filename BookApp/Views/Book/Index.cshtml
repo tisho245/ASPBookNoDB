@@ -1,0 +1,55 @@
+@model List<BookApp.Models.Book>
+
+@{
+    ViewData["Title"] = "Книги";
+}
+
+<h2>Книги</h2>
+
+@if (TempData["RemoveMessage"] != null)
+{
+    <div class="alert alert-info">@TempData["RemoveMessage"]</div>
+}
+
+<p>
+    <a asp-action="Add" class="btn btn-primary">Добави книга</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Заглавие</th>
+            <th>Автор</th>
+            <th>Цена</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.Author</td>
+                <td>@book.Price лв.</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@book.Id" class="btn btn-sm btn-outline-primary">Редактирай</a>
+                    <a asp-action="Remove" asp-route-name="@book.Title" class="btn btn-sm btn-outline-danger">Изтрий</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Няма добавени книги.</p>
+}
+
+<p>
+    <strong>Изтрий по заглавие:</strong>
+    <form asp-action="RemoveByName" method="post" class="d-inline-flex gap-2 mt-2">
+        @Html.AntiForgeryToken()
+        <input type="text" name="name" placeholder="Заглавие на книгата" class="form-control" style="max-width: 220px;" />
+        <button type="submit" class="btn btn-danger">Изтрий по име</button>
+    </form>
+</p>
